@@ -1,0 +1,67 @@
+{
+  "results": [
+    {
+      "id": "01234567-89ab-4cde-8f01-23456789abcd",
+      "isNavigable": true,
+      "score": 120.5,
+      "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "highlight": { "pathText": "Projects / 2026", "title": "<gzkNfoUU>Road</gzkNfoUU>map" }
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "isNavigable": true,
+      "score": 80.1,
+      "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "highlight": { "title": "<gzkNfoUU>Road</gzkNfoUU> trips" }
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "isNavigable": true,
+      "score": 42,
+      "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "highlight": { "pathText": "Archive", "title": "Old <gzkNfoUU>road</gzkNfoUU> notes" }
+    },
+    {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "isNavigable": true,
+      "score": 10,
+      "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    }
+  ],
+  "total": 4,
+  "recordMap": {
+    "block": {
+      "01234567-89ab-4cde-8f01-23456789abcd": {
+        "value": {
+          "id": "01234567-89ab-4cde-8f01-23456789abcd",
+          "type": "page",
+          "properties": { "title": [["Road"], ["map", [["b"]]]] },
+          "format": { "page_icon": "🗺️" }
+        },
+        "role": "editor"
+      },
+      "22222222-2222-4222-8222-222222222222": {
+        "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "value": {
+          "value": {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "type": "collection_view_page",
+            "collection_id": "55555555-5555-4555-8555-555555555555",
+            "format": {}
+          },
+          "role": "editor"
+        }
+      }
+    },
+    "collection": {
+      "55555555-5555-4555-8555-555555555555": {
+        "value": {
+          "id": "55555555-5555-4555-8555-555555555555",
+          "name": [["Road trips"]],
+          "icon": "/icons/car_gray.svg"
+        },
+        "role": "editor"
+      }
+    }
+  }
+}

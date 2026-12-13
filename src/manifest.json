@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Search for Notion",
+  "version": "0.1.0",
+  "description": "Jump to a Notion page by typing part of its title, using the Notion login already in this browser.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.notion.so/*"],
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "Search Notion pages"
+  },
+  "options_ui": {
+    "page": "options/index.html",
+    "open_in_tab": false
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+K"
+      },
+      "description": "Open Notion page search"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- The palette popup: a search field, the active workspace, and the result
+     list. All behaviour is in main.js (bundled from main.ts). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Search Notion pages</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="bar">
+      <input
+        id="query"
+        type="text"
+        placeholder="Search Notion pages…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-controls="results"
+        autofocus
+      />
+      <button id="workspace" type="button" tabindex="-1" hidden></button>
+    </div>
+    <ul id="results" role="listbox" aria-label="Matching pages"></ul>
+    <div id="status" role="status" hidden></div>
+    <footer id="hints">
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>Ctrl</kbd>+<kbd>↵</kbd> new tab</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> select</span>
+      <span id="workspace-hint" hidden><kbd>Tab</kbd> switch workspace</span>
+    </footer>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

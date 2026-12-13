@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- The options page: default workspace, search behaviour and a pointer to
+     Chrome's shortcut settings. All behaviour is in main.js (bundled from
+     main.ts). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quick Search for Notion: options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <label class="row">
+      <span>Default workspace</span>
+      <select id="default-workspace"></select>
+    </label>
+    <p id="workspace-status" class="note" hidden></p>
+
+    <label class="row">
+      <input id="title-only" type="checkbox" />
+      <span>Match page titles only</span>
+    </label>
+
+    <label class="row">
+      <input id="jump-to-open-tab" type="checkbox" />
+      <span>On Enter, switch to a tab that already shows the page</span>
+    </label>
+
+    <label class="row">
+      <span>Results per search</span>
+      <input id="limit" type="number" />
+    </label>
+
+    <div class="row">
+      <span>Keyboard shortcut: <kbd id="shortcut">not set</kbd></span>
+      <button id="change-shortcut" type="button">Change…</button>
+    </div>
+    <p class="note">Shortcuts are managed by Chrome, which can also make one work outside the browser window.</p>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
