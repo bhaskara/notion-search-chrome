@@ -62,3 +62,8 @@ dependencies.
 | [`tests/`](tests/) | Unit tests and response fixtures. |
 | `build.mjs` | Build script: bundles the entry points and copies static files into `dist/`. |
 | `dist/` | Build output (not committed); the directory Chrome loads. |
+| [`LICENSE`](LICENSE) | MIT. |
+
+## License
+
+[MIT](LICENSE).

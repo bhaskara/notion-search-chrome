@@ -2,6 +2,7 @@
   "name": "notion-search",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Chrome extension: a keyboard palette that searches Notion pages by title using the browser's existing Notion login. Node is a development dependency only (build, type-check, tests).",
   "scripts": {
