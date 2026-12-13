@@ -28,12 +28,9 @@ search body, the "Title only" filter (`navigableBlockContentOnly`), the record
 layout of the search and workspace-list responses, and page addresses
 (`/p/<id>`).
 
-Not yet verified:
-
-- The built extension has not been run in Chrome. In particular it is untested
-  whether Notion accepts these requests from an extension page (cookies and
-  `Origin` header) rather than from its own pages.
-- Page and workspace icons: none appeared in the responses examined.
+The built extension has been loaded in Chrome and searches successfully, so
+Notion accepts these requests from an extension page. Not yet verified: page
+and workspace icons, since none appeared in the responses examined.
 
 ## Install
 
