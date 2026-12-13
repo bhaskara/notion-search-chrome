@@ -4,12 +4,13 @@
 //
 // The API is undocumented and can change without notice. Everything that
 // depends on its wire format lives in this file, so a change on Notion's side
-// should be fixable here (plus the fixtures under tests/fixtures/).
+// should be fixable here (plus the fixtures under tests/fixtures/). The
+// formats were checked against the live web app on 2026-12-13.
 
 import type { Icon, SearchResult, Workspace } from './types';
 
 /** Origin of the Notion web app; all API calls and page URLs hang off it. */
-export const NOTION_ORIGIN = 'https://www.notion.so';
+export const NOTION_ORIGIN = 'https://app.notion.com';
 
 /** Raised when a response does not have the shape this module expects. */
 export class NotionShapeError extends Error {
@@ -52,8 +53,8 @@ function describe(value: unknown): string {
 /**
  * Unwrap one entry of a Notion record map to the record itself.
  *
- * Notion has served two layouts: `{ value: record, role }` and the newer
- * `{ value: { value: record, role }, spaceId }`. Both are accepted.
+ * Notion currently serves `{ value: { value: record, role }, spaceId }`; the
+ * older `{ value: record, role }` layout is accepted as well.
  *
  * @returns The record, or null if `entry` holds none.
  */
@@ -96,6 +97,10 @@ export function parseIcon(value: unknown): Icon {
 /**
  * Build the JSON body for `POST /api/v3/search`.
  *
+ * `navigableBlockContentOnly` is what the web app's "Title only" toggle sets.
+ * The app also sends session ids, recently visited pages and ids to exclude;
+ * the endpoint accepts the request without them.
+ *
  * @param params - What to search for and where. `query` should be non-empty
  *   and `limit` a positive integer; neither is checked here.
  * @returns A fresh, JSON-serialisable request body.
@@ -118,9 +123,11 @@ export function buildSearchBody(params: SearchParams): JsonRecord {
       lastEditedTime: {},
       createdTime: {},
       inTeams: [],
+      excludeSurrogateCollections: false,
+      excludedParentCollectionIds: [],
     },
     sort: { field: 'relevance' },
-    source: 'quick_find_input_change',
+    source: 'quick_find',
   };
 }
 
@@ -130,18 +137,20 @@ export function buildSearchBody(params: SearchParams): JsonRecord {
  * The response is keyed by user id; each user lists the spaces they belong
  * to. Workspaces are returned in the order of the user's sidebar
  * (`space_view_pointers`) where Notion provides it, with any others after, and
- * a workspace reachable through several users appears once.
+ * a workspace reachable through several users appears once. Top-level entries
+ * that are not objects (metadata such as a version number) are skipped.
  *
  * @param json - The decoded response body.
  * @returns The workspaces, possibly empty.
- * @throws NotionShapeError if the body is not an object of per-user objects.
+ * @throws NotionShapeError if the body is not an object.
  */
 export function parseSpaces(json: unknown): Workspace[] {
   const users = expectRecord(json, 'the getSpaces response');
   const seen = new Set<string>();
   const workspaces: Workspace[] = [];
   for (const [userId, rawUser] of Object.entries(users)) {
-    const user = expectRecord(rawUser, `getSpaces entry for user ${userId}`);
+    if (!isRecord(rawUser)) continue;
+    const user = rawUser;
     const spaces = isRecord(user.space) ? user.space : {};
     const order = sidebarOrder(user, userId);
     const rank = (id: string): number => {
@@ -177,12 +186,52 @@ function sidebarOrder(user: JsonRecord, userId: string): string[] {
 /** Notion wraps matched text in a made-up tag, e.g. `<gzkNfoUU>match</gzkNfoUU>`. */
 const HIGHLIGHT_TAG = /<\/?gzkNfoUU>/g;
 
+/** The `block` and `collection` tables of a search response's record map. */
+interface RecordTables {
+  readonly block: JsonRecord;
+  readonly collection: JsonRecord;
+}
+
+/** The collection (database) a block displays, or null if it displays none. */
+function collectionOf(block: JsonRecord, tables: RecordTables): JsonRecord | null {
+  return typeof block.collection_id === 'string' ? unwrapRecord(tables.collection[block.collection_id]) : null;
+}
+
+/**
+ * Display name of a block: its own title, else the name of the database it
+ * displays (database pages carry no title of their own), else null.
+ */
+function blockName(block: JsonRecord, tables: RecordTables): string | null {
+  const own = isRecord(block.properties) ? plainText(block.properties.title) : null;
+  if (own !== null) return own;
+  const collection = collectionOf(block, tables);
+  return collection !== null ? plainText(collection.name) : null;
+}
+
+/**
+ * Name of a block's parent page or database, or '' when the block sits at the
+ * top of the workspace or its parent is not in the record map.
+ */
+function parentName(block: JsonRecord, tables: RecordTables): string {
+  if (typeof block.parent_id !== 'string') return '';
+  if (block.parent_table === 'collection') {
+    const collection = unwrapRecord(tables.collection[block.parent_id]);
+    return (collection !== null ? plainText(collection.name) : null) ?? '';
+  }
+  if (block.parent_table === 'block') {
+    const parent = unwrapRecord(tables.block[block.parent_id]);
+    return (parent !== null ? blockName(parent, tables) : null) ?? '';
+  }
+  return '';
+}
+
 /**
  * Parse the response of `POST /api/v3/search` into results, best match first.
  *
  * A result's title is taken from its page block, else from the database
  * (collection) the block displays, else from the search highlight, else it is
- * "Untitled".
+ * "Untitled". Its path is the name of its parent page or database when the
+ * response includes that record.
  *
  * @param json - The decoded response body.
  * @returns One entry per element of the response's `results`, in order.
@@ -195,8 +244,10 @@ export function parseSearchResponse(json: unknown): SearchResult[] {
     throw new NotionShapeError(`Expected search response "results" to be an array, got ${describe(body.results)}`);
   }
   const recordMap = isRecord(body.recordMap) ? body.recordMap : {};
-  const blocks = isRecord(recordMap.block) ? recordMap.block : {};
-  const collections = isRecord(recordMap.collection) ? recordMap.collection : {};
+  const tables: RecordTables = {
+    block: isRecord(recordMap.block) ? recordMap.block : {},
+    collection: isRecord(recordMap.collection) ? recordMap.collection : {},
+  };
 
   return body.results.map((rawResult, index) => {
     const result = expectRecord(rawResult, `search result ${index}`);
@@ -204,25 +255,22 @@ export function parseSearchResponse(json: unknown): SearchResult[] {
       throw new NotionShapeError(`Search result ${index} has no string "id"`);
     }
     const highlight = isRecord(result.highlight) ? result.highlight : {};
-    const block = unwrapRecord(blocks[result.id]);
-    const collection =
-      block !== null && typeof block.collection_id === 'string' ? unwrapRecord(collections[block.collection_id]) : null;
-
-    const blockTitle = block !== null && isRecord(block.properties) ? plainText(block.properties.title) : null;
-    const collectionTitle = collection !== null ? plainText(collection.name) : null;
     const highlightTitle =
       typeof highlight.title === 'string' && highlight.title.length > 0
         ? highlight.title.replace(HIGHLIGHT_TAG, '')
         : null;
+    const block = unwrapRecord(tables.block[result.id]);
+    if (block === null) {
+      return { id: result.id, title: highlightTitle ?? 'Untitled', path: '', icon: parseIcon(null) };
+    }
 
-    const blockIcon = block !== null && isRecord(block.format) ? parseIcon(block.format.page_icon) : parseIcon(null);
-    const icon = blockIcon.kind !== 'none' || collection === null ? blockIcon : parseIcon(collection.icon);
-
+    const collection = collectionOf(block, tables);
+    const blockIcon = isRecord(block.format) ? parseIcon(block.format.page_icon) : parseIcon(null);
     return {
       id: result.id,
-      title: blockTitle ?? collectionTitle ?? highlightTitle ?? 'Untitled',
-      path: typeof highlight.pathText === 'string' ? highlight.pathText : '',
-      icon,
+      title: blockName(block, tables) ?? highlightTitle ?? 'Untitled',
+      path: parentName(block, tables),
+      icon: blockIcon.kind !== 'none' || collection === null ? blockIcon : parseIcon(collection.icon),
     };
   });
 }

@@ -21,12 +21,19 @@ list that narrows as you type.
 
 ## Status
 
-Notion's internal API is undocumented. The request and response formats in
-[`src/core/notionApi.ts`](src/core/notionApi.ts) and the fixtures in
-[`tests/fixtures/`](tests/fixtures/) are written from public knowledge of that
-API and **have not yet been checked against live Notion traffic**. In
-particular the title-only search filter is unconfirmed. Only the signed-out
-response (HTTP 401) has been observed directly.
+Notion's internal API is undocumented, so it can change without notice. The
+request and response formats in [`src/core/notionApi.ts`](src/core/notionApi.ts)
+were checked against the live web app (`app.notion.com`) on 2026-12-13: the
+search body, the "Title only" filter (`navigableBlockContentOnly`), the record
+layout of the search and workspace-list responses, and page addresses
+(`/p/<id>`).
+
+Not yet verified:
+
+- The built extension has not been run in Chrome. In particular it is untested
+  whether Notion accepts these requests from an extension page (cookies and
+  `Origin` header) rather than from its own pages.
+- Page and workspace icons: none appeared in the responses examined.
 
 ## Install
 

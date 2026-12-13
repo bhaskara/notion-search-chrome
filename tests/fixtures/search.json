@@ -1,53 +1,210 @@
 {
   "results": [
     {
-      "id": "01234567-89ab-4cde-8f01-23456789abcd",
-      "isNavigable": true,
+      "id": "22222222-2222-4222-8222-222222222222",
+      "highlightBlockId": "22222222-2222-4222-8222-222222222222",
       "score": 120.5,
       "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
-      "highlight": { "pathText": "Projects / 2026", "title": "<gzkNfoUU>Road</gzkNfoUU>map" }
+      "sources": [
+        "es"
+      ],
+      "analytics": {
+        "pageViews": {},
+        "uniquePageViews": {}
+      },
+      "isSurrogateCollection": false,
+      "badges": [],
+      "highlight": {
+        "title": "<gzkNfoUU>Road</gzkNfoUU> trips"
+      }
     },
     {
-      "id": "22222222-2222-4222-8222-222222222222",
-      "isNavigable": true,
+      "id": "01234567-89ab-4cde-8f01-23456789abcd",
+      "highlightBlockId": "01234567-89ab-4cde-8f01-23456789abcd",
       "score": 80.1,
       "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
-      "highlight": { "title": "<gzkNfoUU>Road</gzkNfoUU> trips" }
+      "sources": [
+        "es"
+      ],
+      "analytics": {
+        "pageViews": {},
+        "uniquePageViews": {}
+      },
+      "isSurrogateCollection": false,
+      "badges": [],
+      "highlight": {
+        "title": "<gzkNfoUU>Road</gzkNfoUU>map",
+        "pathText": "<gzkNfoUU>Road</gzkNfoUU> trips Roadmap"
+      }
+    },
+    {
+      "id": "66666666-6666-4666-8666-666666666666",
+      "highlightBlockId": "66666666-6666-4666-8666-666666666666",
+      "score": 60.0,
+      "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "sources": [
+        "es"
+      ],
+      "analytics": {
+        "pageViews": {},
+        "uniquePageViews": {}
+      },
+      "isSurrogateCollection": false,
+      "badges": [],
+      "highlight": {
+        "title": "Off-<gzkNfoUU>road</gzkNfoUU> ideas",
+        "text": "Some body text"
+      }
     },
     {
       "id": "33333333-3333-4333-8333-333333333333",
-      "isNavigable": true,
+      "highlightBlockId": "33333333-3333-4333-8333-333333333333",
       "score": 42,
       "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
-      "highlight": { "pathText": "Archive", "title": "Old <gzkNfoUU>road</gzkNfoUU> notes" }
+      "sources": [
+        "es"
+      ],
+      "analytics": {
+        "pageViews": {},
+        "uniquePageViews": {}
+      },
+      "isSurrogateCollection": false,
+      "badges": [],
+      "highlight": {
+        "title": "Old <gzkNfoUU>road</gzkNfoUU> notes"
+      }
     },
     {
       "id": "44444444-4444-4444-8444-444444444444",
-      "isNavigable": true,
+      "highlightBlockId": "44444444-4444-4444-8444-444444444444",
       "score": 10,
-      "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "sources": [
+        "es"
+      ],
+      "analytics": {
+        "pageViews": {},
+        "uniquePageViews": {}
+      },
+      "isSurrogateCollection": false,
+      "badges": []
     }
   ],
-  "total": 4,
+  "total": 5,
   "recordMap": {
+    "__version__": 3,
     "block": {
-      "01234567-89ab-4cde-8f01-23456789abcd": {
-        "value": {
-          "id": "01234567-89ab-4cde-8f01-23456789abcd",
-          "type": "page",
-          "properties": { "title": [["Road"], ["map", [["b"]]]] },
-          "format": { "page_icon": "🗺️" }
-        },
-        "role": "editor"
-      },
       "22222222-2222-4222-8222-222222222222": {
         "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
         "value": {
           "value": {
             "id": "22222222-2222-4222-8222-222222222222",
+            "version": 5,
             "type": "collection_view_page",
+            "view_ids": [
+              "v1"
+            ],
             "collection_id": "55555555-5555-4555-8555-555555555555",
-            "format": {}
+            "format": {
+              "collection_pointer": {
+                "id": "55555555-5555-4555-8555-555555555555",
+                "table": "collection",
+                "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+              }
+            },
+            "parent_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "parent_table": "space",
+            "alive": true,
+            "space_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+          },
+          "role": "editor"
+        }
+      },
+      "01234567-89ab-4cde-8f01-23456789abcd": {
+        "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "value": {
+          "value": {
+            "id": "01234567-89ab-4cde-8f01-23456789abcd",
+            "version": 9,
+            "type": "page",
+            "properties": {
+              "title": [
+                [
+                  "Road"
+                ],
+                [
+                  "map",
+                  [
+                    [
+                      "b"
+                    ]
+                  ]
+                ]
+              ]
+            },
+            "format": {
+              "page_icon": "🗺️"
+            },
+            "parent_id": "55555555-5555-4555-8555-555555555555",
+            "parent_table": "collection",
+            "alive": true,
+            "space_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+          },
+          "role": "editor"
+        }
+      },
+      "66666666-6666-4666-8666-666666666666": {
+        "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "value": {
+          "value": {
+            "id": "66666666-6666-4666-8666-666666666666",
+            "version": 3,
+            "type": "page",
+            "properties": {
+              "title": [
+                [
+                  "Off-road ideas"
+                ]
+              ]
+            },
+            "parent_id": "77777777-7777-4777-8777-777777777777",
+            "parent_table": "block",
+            "alive": true,
+            "space_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+          },
+          "role": "editor"
+        }
+      },
+      "77777777-7777-4777-8777-777777777777": {
+        "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "value": {
+          "value": {
+            "id": "77777777-7777-4777-8777-777777777777",
+            "version": 4,
+            "type": "page",
+            "properties": {
+              "title": [
+                [
+                  "Projects"
+                ]
+              ]
+            },
+            "parent_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "parent_table": "space",
+            "alive": true,
+            "space_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+          },
+          "role": "editor"
+        }
+      }
+    },
+    "space": {
+      "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa": {
+        "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "value": {
+          "value": {
+            "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "name": "Main"
           },
           "role": "editor"
         }
@@ -55,13 +212,27 @@
     },
     "collection": {
       "55555555-5555-4555-8555-555555555555": {
+        "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
         "value": {
-          "id": "55555555-5555-4555-8555-555555555555",
-          "name": [["Road trips"]],
-          "icon": "/icons/car_gray.svg"
-        },
-        "role": "editor"
+          "value": {
+            "id": "55555555-5555-4555-8555-555555555555",
+            "version": 30,
+            "name": [
+              [
+                "Road trips"
+              ]
+            ],
+            "icon": "/icons/car_gray.svg",
+            "parent_id": "22222222-2222-4222-8222-222222222222",
+            "parent_table": "block",
+            "alive": true,
+            "space_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+          },
+          "role": "editor"
+        }
       }
     }
-  }
+  },
+  "trackEventProperties": {},
+  "clusterInfo": {}
 }

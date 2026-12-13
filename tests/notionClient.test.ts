@@ -29,9 +29,9 @@ describe('NotionClient', () => {
     const { fetchFn, calls } = fakeFetch(200, searchFixture);
     const results = await new NotionClient(fetchFn).search(PARAMS, 'user-1');
 
-    expect(results).toHaveLength(4);
+    expect(results).toHaveLength(5);
     expect(calls).toHaveLength(1);
-    expect(calls[0]?.url).toBe('https://www.notion.so/api/v3/search');
+    expect(calls[0]?.url).toBe('https://app.notion.com/api/v3/search');
     expect(calls[0]?.init).toMatchObject({
       method: 'POST',
       credentials: 'include',
@@ -51,7 +51,7 @@ describe('NotionClient', () => {
     const workspaces = await new NotionClient(fetchFn).getSpaces();
 
     expect(workspaces).toEqual([{ id: 's1', name: 'Main', userId: 'u1', icon: { kind: 'none' } }]);
-    expect(calls[0]?.url).toBe('https://www.notion.so/api/v3/getSpaces');
+    expect(calls[0]?.url).toBe('https://app.notion.com/api/v3/getSpaces');
     expect(calls[0]?.init.body).toBe('{}');
   });
 

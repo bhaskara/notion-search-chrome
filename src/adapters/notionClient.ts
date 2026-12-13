@@ -1,6 +1,6 @@
 // Network adapter for Notion's internal web API. It sends requests with the
 // browser's own Notion cookies (the extension holds host permission for
-// notion.so, so Chrome attaches them) and never reads or stores a token.
+// app.notion.com, so Chrome attaches them) and never reads or stores a token.
 // Wire formats are delegated to core/notionApi.ts.
 
 import {

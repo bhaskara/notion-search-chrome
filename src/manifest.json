@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Jump to a Notion page by typing part of its title, using the Notion login already in this browser.",
   "permissions": ["storage"],
-  "host_permissions": ["https://www.notion.so/*"],
+  "host_permissions": ["https://app.notion.com/*"],
   "action": {
     "default_popup": "popup/index.html",
     "default_title": "Search Notion pages"

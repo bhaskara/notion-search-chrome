@@ -14,26 +14,28 @@ describe('page URLs', () => {
     expect(compactId(COMPACT.toUpperCase())).toBe(COMPACT);
   });
 
-  /** The URL is the Notion origin plus the compact id. */
+  /** The URL is the Notion origin, /p/, and the compact id. */
   it('builds a page URL', () => {
-    expect(pageUrl(PAGE_ID)).toBe(`https://www.notion.so/${COMPACT}`);
+    expect(pageUrl(PAGE_ID)).toBe(`https://app.notion.com/p/${COMPACT}`);
   });
 });
 
 describe('pageIdFromUrl', () => {
-  /** Bare, slugged and workspace-prefixed addresses all end in the id. */
+  /** Canonical /p/ addresses, and slugged or workspace-prefixed ones, all end in the id. */
   it('reads the id from Notion page addresses', () => {
-    expect(pageIdFromUrl(`https://www.notion.so/${COMPACT}`)).toBe(COMPACT);
-    expect(pageIdFromUrl(`https://www.notion.so/Meeting-notes-${COMPACT}`)).toBe(COMPACT);
-    expect(pageIdFromUrl(`https://www.notion.so/my-space/Meeting-notes-${COMPACT}?pvs=4#abc`)).toBe(COMPACT);
-    expect(pageIdFromUrl(`https://www.notion.so/${COMPACT.toUpperCase()}`)).toBe(COMPACT);
+    expect(pageIdFromUrl(`https://app.notion.com/p/${COMPACT}`)).toBe(COMPACT);
+    expect(pageIdFromUrl(`https://app.notion.com/p/${COMPACT}?v=0123456789ab4cde8f0123456789abff`)).toBe(COMPACT);
+    expect(pageIdFromUrl(`https://app.notion.com/Meeting-notes-${COMPACT}`)).toBe(COMPACT);
+    expect(pageIdFromUrl(`https://app.notion.com/my-space/Meeting-notes-${COMPACT}?pvs=4#abc`)).toBe(COMPACT);
+    expect(pageIdFromUrl(`https://app.notion.com/p/${COMPACT.toUpperCase()}`)).toBe(COMPACT);
   });
 
   /** Other hosts, non-page paths and non-URLs give null. */
   it('returns null for anything else', () => {
     expect(pageIdFromUrl(`https://example.com/${COMPACT}`)).toBeNull();
-    expect(pageIdFromUrl('https://www.notion.so/settings')).toBeNull();
-    expect(pageIdFromUrl(`https://www.notion.so/x${COMPACT}`)).toBeNull();
+    expect(pageIdFromUrl(`https://www.notion.so/${COMPACT}`)).toBeNull();
+    expect(pageIdFromUrl('https://app.notion.com/settings')).toBeNull();
+    expect(pageIdFromUrl(`https://app.notion.com/x${COMPACT}`)).toBeNull();
     expect(pageIdFromUrl('not a url')).toBeNull();
   });
 });
@@ -41,9 +43,9 @@ describe('pageIdFromUrl', () => {
 describe('planOpen', () => {
   const tabs = [
     { id: 1, windowId: 10, url: 'https://example.com/' },
-    { id: 2, windowId: 20, url: `https://www.notion.so/ws/Roadmap-${COMPACT}` },
+    { id: 2, windowId: 20, url: `https://app.notion.com/p/${COMPACT}?v=0123456789ab4cde8f0123456789abff` },
   ];
-  const url = `https://www.notion.so/${COMPACT}`;
+  const url = `https://app.notion.com/p/${COMPACT}`;
 
   /** Enter on a page that is already open switches to its tab. */
   it('activates a tab already showing the page', () => {

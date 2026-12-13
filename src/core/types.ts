@@ -22,7 +22,7 @@ export interface SearchResult {
   /** Page (block) id, a dashed UUID. */
   readonly id: string;
   readonly title: string;
-  /** Breadcrumb of the page's ancestors, e.g. "Projects / 2026"; may be empty. */
+  /** Name of the page's parent page or database; empty if unknown or top-level. */
   readonly path: string;
   readonly icon: Icon;
 }

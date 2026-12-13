@@ -1,43 +1,94 @@
 {
   "11111111-1111-4111-8111-111111111111": {
+    "__version__": 3,
     "notion_user": {
       "11111111-1111-4111-8111-111111111111": {
-        "value": { "id": "11111111-1111-4111-8111-111111111111", "name": "Test User" },
-        "role": "editor"
+        "value": {
+          "value": {
+            "id": "11111111-1111-4111-8111-111111111111",
+            "version": 12,
+            "name": "Test User"
+          },
+          "role": "editor"
+        }
       }
     },
     "user_root": {
       "11111111-1111-4111-8111-111111111111": {
         "value": {
-          "id": "11111111-1111-4111-8111-111111111111",
-          "space_view_pointers": [
-            { "id": "v-main", "table": "space_view", "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" },
-            { "id": "v-side", "table": "space_view", "spaceId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb" }
-          ]
-        },
-        "role": "editor"
+          "value": {
+            "id": "11111111-1111-4111-8111-111111111111",
+            "version": 40,
+            "space_views": [
+              "v-gone",
+              "v-main",
+              "v-side"
+            ],
+            "space_view_pointers": [
+              {
+                "id": "v-gone",
+                "table": "space_view",
+                "spaceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd"
+              },
+              {
+                "id": "v-main",
+                "table": "space_view",
+                "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+              },
+              {
+                "id": "v-side",
+                "table": "space_view",
+                "spaceId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+              }
+            ]
+          },
+          "role": "editor"
+        }
       }
     },
+    "user_settings": {},
+    "space_view": {},
     "space": {
       "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb": {
-        "value": { "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "name": "Side Project", "icon": "🧪" },
-        "role": "editor"
+        "spaceId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "value": {
+          "value": {
+            "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+            "version": 7,
+            "name": "Side Project",
+            "icon": "🧪",
+            "plan_type": "personal"
+          },
+          "role": "editor"
+        }
       },
       "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa": {
+        "spaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
         "value": {
-          "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
-          "name": "Main",
-          "icon": "https://example-uploads.test/workspace-logo.png"
-        },
-        "role": "editor"
+          "value": {
+            "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "version": 90,
+            "name": "Main",
+            "plan_type": "team",
+            "icon": "https://example-uploads.test/workspace-logo.png"
+          },
+          "role": "editor"
+        }
       },
       "cccccccc-cccc-4ccc-8ccc-cccccccccccc": {
         "spaceId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
         "value": {
-          "value": { "id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc", "name": "Unpinned" },
+          "value": {
+            "id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+            "version": 2,
+            "name": "Unpinned",
+            "plan_type": "personal"
+          },
           "role": "editor"
         }
       }
-    }
+    },
+    "block": {},
+    "collection": {}
   }
 }

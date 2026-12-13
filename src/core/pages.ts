@@ -33,17 +33,17 @@ export function compactId(id: string): string {
  * URL that opens a page in the Notion web app.
  *
  * @param pageId - Page id, dashed or undashed.
- * @returns A URL Notion redirects to the page's canonical address.
+ * @returns The page's canonical address, `<origin>/p/<32-hex id>`.
  */
 export function pageUrl(pageId: string): string {
-  return `${NOTION_ORIGIN}/${compactId(pageId)}`;
+  return `${NOTION_ORIGIN}/p/${compactId(pageId)}`;
 }
 
 /**
  * Id of the page a Notion tab is showing.
  *
- * Notion page addresses end in the page's 32-hex id, optionally preceded by a
- * slug (`/workspace/Meeting-notes-0123...cdef?pvs=4`).
+ * Notion page addresses end in the page's 32-hex id (`/p/0123...cdef?v=...`),
+ * optionally preceded by a slug (`/workspace/Meeting-notes-0123...cdef`).
  *
  * @param url - Any string; need not be a valid URL.
  * @returns The compact (undashed, lower-case) id, or null if `url` is not a
